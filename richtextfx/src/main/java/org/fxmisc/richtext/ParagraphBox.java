@@ -255,16 +255,15 @@ class ParagraphBox<PS, SEG, S> extends Region {
 
         if ( wrapText.get() ) {
             double half = text.getLineSpacing() / 2.0;
-            text.resizeRelocate(graphicWidth + ins.getLeft(), ins.getTop() + half, w - graphicWidth, h - half);
+            text.resizeRelocate(graphicOffset.get() + ins.getLeft(), ins.getTop() + half, graphicWidth, h - half);
         } else {
-            text.relocate( graphicWidth + ins.getLeft(), ins.getTop() );
+            text.relocate( ins.getLeft(), ins.getTop() );
             text.setMinWidth( w - graphicWidth );
             text.autosize();
         }
 
         graphic.filter( Node::isManaged ).ifPresent(
-            g -> g.resizeRelocate(graphicOffset.get() + ins.getLeft(), ins.getTop(), graphicWidth, h)
-        );
+            g -> g.resizeRelocate(graphicOffset.get() + ins.getLeft(), ins.getTop(), graphicWidth, h));
     }
 
     double getGraphicPrefWidth() {
